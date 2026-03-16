@@ -1,0 +1,27 @@
+# Never upload dev-only files to HubSpot
+.git/
+.github/
+.vscode/
+.idea/
+node_modules/
+dist/
+build/
+coverage/
+.cache/
+tmp/
+temp/
+
+# Project docs / metadata
+README.md
+*.md
+package.json
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+.gitignore
+.hsignore
+
+# Secrets / environment
+.env
+.env.*
+hubspot.config.yml

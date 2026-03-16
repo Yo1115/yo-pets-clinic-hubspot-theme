@@ -1,0 +1,14 @@
+{
+  "name": "pawclinic-theme",
+  "version": "1.0.0",
+  "private": true,
+  "description": "HubSpot CMS theme project",
+  "scripts": {
+    "upload": "hs cms upload --account=YOUR_ACCOUNT yo-pets-clinic-theme yo-pets-clinic-theme",
+    "watch": "hs cms watch --account=YOUR_ACCOUNT --initial-upload yo-pets-clinic-theme yo-pets-clinic-theme",
+    "preview": "hs cms theme pWreview yo-pets-clinic-theme yo-pets-clinic-theme"
+  },
+  "devDependencies": {
+    "@hubspot/cli": "latest"
+  }
+}
