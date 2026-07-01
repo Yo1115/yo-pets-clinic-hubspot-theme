@@ -28,6 +28,10 @@ hubspot.config.yml
 .hs/
 .hubspot/
 
+# Local-only account values / secrets backup (never commit)
+*.local.md
+*.local
+
 # Local test and cache
 .cache/
 tmp/

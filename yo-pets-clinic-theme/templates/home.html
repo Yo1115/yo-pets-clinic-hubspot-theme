@@ -1,0 +1,102 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  label: Home
+  screenshotPath: ../images/template-previews/home.png
+-->
+{% extends "./layouts/base.html" %}
+
+{% block body %}
+
+{# 寵物診所首頁：Carousel Banner → Home Service（信任數據）→ Services Cards（HubDB）→ Appointment Form。
+   下方為模板預設內容，內容編輯者可在頁面編輯器自由調整。 #}
+
+{% dnd_area "dnd_area"
+  label="Main section",
+  class="body-container body-container--home"
+%}
+
+  {# 1. Hero 輪播 Banner #}
+  {% dnd_section %}
+    {% dnd_module
+      path="../modules/Carousel Banner Module",
+      width=12,
+      offset=0,
+      autoplay=true,
+      autoplay_speed=5000,
+      show_dots=true,
+      show_arrows=true,
+      style={
+        "overlay_opacity": 50,
+        "min_height": "large",
+        "text_alignment": "left"
+      },
+      slides=[
+        {
+          "slide_image": {
+            "src": get_asset_url("../images/team-image.jpg"),
+            "alt": "Veterinary team caring for a pet"
+          },
+          "slide_badge": "🏥 Open 7 Days a Week",
+          "slide_headline": "<h1>Compassionate Care for Your Best Friend</h1>",
+          "slide_subtext": "Trusted veterinary services with a gentle, personal touch.",
+          "slide_cta_text": "Book an Appointment",
+          "slide_cta_url": { "url": { "type": "EXTERNAL", "href": "#appointment" }, "open_in_new_tab": false }
+        },
+        {
+          "slide_image": {
+            "src": get_asset_url("../images/grayscale-mountain.png"),
+            "alt": "Modern veterinary clinic"
+          },
+          "slide_badge": "⭐ 5-Star Rated Clinic",
+          "slide_headline": "<h1>Modern Facilities, Expert Vets</h1>",
+          "slide_subtext": "State-of-the-art care for cats, dogs, and every furry friend.",
+          "slide_cta_text": "Explore Our Services",
+          "slide_cta_url": { "url": { "type": "EXTERNAL", "href": "#services" }, "open_in_new_tab": false }
+        }
+      ]
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_section %}
+
+  {# 2. 信任數據橫條 #}
+  {% dnd_section background_color="#f8fafc" %}
+    {% dnd_module
+      path="../modules/Home Service",
+      width=12,
+      offset=0,
+      badge_group=[
+        { "badge_value": "15+", "badge_label": "Years of Experience", "badge_subtext": "Serving pets since 2010", "value_color": { "color": "#2B6CB0" } },
+        { "badge_value": "20k+", "badge_label": "Happy Patients", "badge_subtext": "Treated with love & care", "value_color": { "color": "#2B6CB0" } },
+        { "badge_value": "24/7", "badge_label": "Emergency Care", "badge_subtext": "Always here when you need us", "value_color": { "color": "#2B6CB0" } },
+        { "badge_value": "12", "badge_label": "Expert Vets", "badge_subtext": "Certified specialists on staff", "value_color": { "color": "#2B6CB0" } }
+      ]
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_section %}
+
+  {# 3. 服務卡片（資料來源：由模組的 HubDB table 欄位設定） #}
+  {% dnd_section %}
+    {% dnd_module
+      path="../modules/Services Cards Module",
+      width=12,
+      offset=0,
+      section_label="Our Services",
+      section_title="Comprehensive Pet Care",
+      section_subtitle="From routine checkups to advanced treatments — everything your pet needs under one roof."
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_section %}
+
+  {# 4. 線上預約表單 #}
+  {% dnd_section %}
+    {% dnd_module
+      path="../modules/Appointment Form Module",
+      width=12,
+      offset=0
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_section %}
+
+{% end_dnd_area %}
+{% endblock body %}
