@@ -1,0 +1,73 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  label: Our Doctors
+  screenshotPath: ../images/template-previews/home.png
+-->
+{% extends "./base.html" %}
+
+{% block body %}
+
+{% dnd_area "dnd_area"
+  label="Main section",
+  class="body-container body-container--our-doctors"
+%}
+
+  {# 頁面標題 #}
+  {% dnd_section %}
+    {% dnd_module
+      path="@hubspot/rich_text",
+      html='<div style="text-align: center; padding: 32px 16px;"><h1>Our Doctors</h1><p>Meet the certified veterinary specialists who care for your pets.</p></div>'
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_section %}
+
+  {# 醫師卡片區：可放多個 card 模組，內容編輯者自行填入照片與簡介 #}
+  {% dnd_section %}
+    {% dnd_column %}
+      {% dnd_row %}
+        {% dnd_module
+          path="../modules/card",
+          card=[
+            {
+              "image": {
+                "alt": "Doctor portrait",
+                "loading": "disabled",
+                "max_height": 230,
+                "max_width": 230,
+                "size_type": "auto_custom_max",
+                "src": get_asset_url("../images/team-image.jpg")
+              },
+              "text": "<p><strong>Dr. Jane Smith</strong><br>Chief Veterinarian</p>"
+            },
+            {
+              "image": {
+                "alt": "Doctor portrait",
+                "loading": "disabled",
+                "max_height": 230,
+                "max_width": 230,
+                "size_type": "auto_custom_max",
+                "src": get_asset_url("../images/team-image.jpg")
+              },
+              "text": "<p><strong>Dr. John Lee</strong><br>Surgery Specialist</p>"
+            },
+            {
+              "image": {
+                "alt": "Doctor portrait",
+                "loading": "disabled",
+                "max_height": 230,
+                "max_width": 230,
+                "size_type": "auto_custom_max",
+                "src": get_asset_url("../images/team-image.jpg")
+              },
+              "text": "<p><strong>Dr. Amy Chen</strong><br>Internal Medicine</p>"
+            }
+          ]
+        %}
+        {% end_dnd_module %}
+      {% end_dnd_row %}
+    {% end_dnd_column %}
+  {% end_dnd_section %}
+
+{% end_dnd_area %}
+{% endblock body %}
