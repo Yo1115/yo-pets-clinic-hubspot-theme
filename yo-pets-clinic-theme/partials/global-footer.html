@@ -4,19 +4,20 @@
   isAvailableForNewContent: false
 -->
 {# A5 全域 Footer：診所資訊 / 快速連結 / 營業時間 / 版權列。
-   與 global-header.html 同一套 ypc- 前綴與品牌配色。 #}
+   與 global-header.html 同一套 ypc- 前綴與品牌配色。
+   A6：背景 / 文字 / hover 色改由 theme-level settings 控制。 #}
 <style>
-  .ypc-footer { background-color: #111827; color: #cbd5e1; font-size: 14px; }
+  .ypc-footer { background-color: {{ theme.footer_bg_color.color }}; color: {{ theme.footer_text_color.color }}; font-size: 14px; }
   .ypc-footer__container { max-width: 1200px; margin: 0 auto; padding: 48px 24px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px; }
   .ypc-footer__brand-title { font-size: 18px; font-weight: 600; color: #ffffff; margin: 0 0 4px; }
-  .ypc-footer__brand-subtitle { font-size: 11px; color: #00bfa5; letter-spacing: 0.5px; margin: 0 0 12px; }
+  .ypc-footer__brand-subtitle { font-size: 11px; color: {{ theme.secondary_color.color }}; letter-spacing: 0.5px; margin: 0 0 12px; }
   .ypc-footer h4 { font-size: 14px; font-weight: 600; color: #ffffff; margin: 0 0 12px; text-transform: uppercase; letter-spacing: 0.5px; }
   .ypc-footer ul { list-style: none; margin: 0; padding: 0; }
   .ypc-footer li { margin-bottom: 8px; }
-  .ypc-footer a { color: #cbd5e1; text-decoration: none; }
-  .ypc-footer a:hover { color: #00bfa5; }
+  .ypc-footer a { color: {{ theme.footer_text_color.color }}; text-decoration: none; }
+  .ypc-footer a:hover { color: {{ theme.secondary_color.color }}; }
   .ypc-footer__bottom { border-top: 1px solid #374151; margin-top: 16px; }
-  .ypc-footer__bottom-inner { max-width: 1200px; margin: 0 auto; padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 13px; color: #94a3b8; }
+  .ypc-footer__bottom-inner { max-width: 1200px; margin: 0 auto; padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 13px; color: {{ theme.footer_text_color.color }}; }
   .ypc-footer__social { display: flex; gap: 16px; }
 </style>
 
