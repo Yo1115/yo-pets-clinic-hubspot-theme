@@ -1,7 +1,23 @@
 [ {
+  "name" : "section_label_zh",
+  "label" : "Section Label（中文）",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "display_width" : null,
+  "type" : "text"
+}, {
   "id" : "b33c1167-8467-ffec-2969-5074b8578901",
   "name" : "section_label",
-  "label" : "section_label",
+  "label" : "Section Label (English)",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "display_width" : null,
+  "type" : "text"
+}, {
+  "name" : "section_title_zh",
+  "label" : "Section Title（中文）",
   "required" : false,
   "locked" : false,
   "allow_new_line" : false,
@@ -10,7 +26,15 @@
 }, {
   "id" : "e57b7256-a13c-c7ec-52e3-0c2fb636f3fc",
   "name" : "section_title",
-  "label" : "section_title",
+  "label" : "Section Title (English)",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "display_width" : null,
+  "type" : "text"
+}, {
+  "name" : "section_subtitle_zh",
+  "label" : "Section Subtitle（中文）",
   "required" : false,
   "locked" : false,
   "allow_new_line" : false,
@@ -19,7 +43,7 @@
 }, {
   "id" : "fb903661-ecc4-859e-d804-5929da22177a",
   "name" : "section_subtitle",
-  "label" : "section_subtitle",
+  "label" : "Section Subtitle (English)",
   "required" : false,
   "locked" : false,
   "allow_new_line" : false,
@@ -55,9 +79,18 @@
   "type" : "boolean",
   "default" : false
 }, {
+  "name" : "cta_text_zh",
+  "label" : "CTA Text（中文）",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "display_width" : null,
+  "type" : "text",
+  "default" : "查看全部服務"
+}, {
   "id" : "38a4d31a-3f68-89c7-85cf-036415069cb0",
   "name" : "cta_text",
-  "label" : "cta_text",
+  "label" : "CTA Text (English)",
   "required" : false,
   "locked" : false,
   "allow_new_line" : false,

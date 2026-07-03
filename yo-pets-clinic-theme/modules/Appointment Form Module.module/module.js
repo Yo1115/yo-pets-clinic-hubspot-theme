@@ -1,4 +1,7 @@
 document.addEventListener("DOMContentLoaded", function() {
+  // A7 雙語：依 <html lang> 判斷訊息語言（base.html 用 {{ html_lang }} 動態輸出）
+  const isZh = (document.documentElement.lang || "").toLowerCase().startsWith("zh");
+
   // DOM Elements
   const step1 = document.getElementById("form-step-1");
   const step2 = document.getElementById("form-step-2");
@@ -51,7 +54,7 @@ document.addEventListener("DOMContentLoaded", function() {
     // 1. 取得按鈕並改變狀態，防止重複點擊
     const submitBtn = form.querySelector('.btn-submit');
     const originalBtnText = submitBtn.innerText;
-    submitBtn.innerText = "Submitting...";
+    submitBtn.innerText = isZh ? "送出中…" : "Submitting...";
     submitBtn.disabled = true;
 
     // 2. 從 HTML 標籤取得 Portal ID 和 Form ID
@@ -102,14 +105,18 @@ document.addEventListener("DOMContentLoaded", function() {
         successState.style.display = "block";
       } else {
         // 處理失敗狀態
-        alert("Something went wrong. Please check if your Form ID and Portal ID are correct.");
+        alert(isZh
+          ? "送出失敗，請確認 Form ID 與 Portal ID 是否正確。"
+          : "Something went wrong. Please check if your Form ID and Portal ID are correct.");
         submitBtn.innerText = originalBtnText;
         submitBtn.disabled = false;
       }
     })
     .catch(error => {
       console.error('Error submitting form:', error);
-      alert("Network error. Please try again later.");
+      alert(isZh
+        ? "網路錯誤，請稍後再試。"
+        : "Network error. Please try again later.");
       submitBtn.innerText = originalBtnText;
       submitBtn.disabled = false;
     });

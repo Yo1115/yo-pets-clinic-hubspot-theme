@@ -1,3 +1,8 @@
+{# A7 雙語：t() 依 html_lang 選中/英值，中文值空白時回退英文。
+   模組欄位用 _zh 欄位對；HubDB 內容改讀 _zh 欄（name_zh / description_zh / duration_zh / category_zh），
+   HubDB 表需在後台手動加這些欄位，沒加之前自動回退英文欄。 #}
+{% macro t(zh, en) %}{% if html_lang == "zh-tw" and zh %}{{ zh }}{% else %}{{ en }}{% endif %}{% endmacro %}
+
 {# A6：套用 theme-level settings（標題色 / 品牌色 / 按鈕圓角） #}
 {% require_css %}
 <style>
@@ -29,18 +34,18 @@
 <section class="vet-services-section">
   <!-- Section 標頭 -->
   <div class="vet-header-container">
-    {% if module.section_label %}
+    {% if module.section_label or module.section_label_zh %}
       <div class="vet-section-label">
-        <span class="star-icon">★</span> {{ module.section_label }}
+        <span class="star-icon">★</span> {{ t(module.section_label_zh, module.section_label) }}
       </div>
     {% endif %}
-    
-    {% if module.section_title %}
-      <h2 class="vet-section-title">{{ module.section_title }}</h2>
+
+    {% if module.section_title or module.section_title_zh %}
+      <h2 class="vet-section-title">{{ t(module.section_title_zh, module.section_title) }}</h2>
     {% endif %}
-    
-    {% if module.section_subtitle %}
-      <p class="vet-section-subtitle">{{ module.section_subtitle }}</p>
+
+    {% if module.section_subtitle or module.section_subtitle_zh %}
+      <p class="vet-section-subtitle">{{ t(module.section_subtitle_zh, module.section_subtitle) }}</p>
     {% endif %}
   </div>
 
@@ -50,7 +55,7 @@
      或直接在頁面編輯器的「HubDB table」欄位選擇資料表。 #}
   {% set table_id = module.hubdbtable_field %}
   {% set queryparam = "" %}
-  
+
   {# 判斷是否只顯示 Popular 項目（popular 為數字欄位，1=熱門） #}
   {% if module.show_popular_only %}
     {% set queryparam = queryparam ~ "&popular=1" %}
@@ -66,61 +71,61 @@
   <div class="vet-cards-grid">
     {% for row in services %}
       <div class="vet-card">
-        
+
         <!-- 卡片圖片與標籤 -->
        <div class="vet-card-image-wrapper">
   {% if row.image.url %}
-    <img src="{{ row.image.url }}" alt="{{ row.name }}">
+    <img src="{{ row.image.url }}" alt="{{ t(row.name_zh, row.name) }}">
   {% endif %}
-          
+
           <div class="vet-card-badges">
             {# 判斷 Popular 標籤（popular 為數字，1=熱門；用純值比較避免對數字取 .name 而報錯） #}
             {% if row.popular == 1 or row.popular == 'yes' or row.popular == true %}
-              <span class="badge badge-popular">Popular</span>
+              <span class="badge badge-popular">{{ t("熱門", "Popular") }}</span>
             {% endif %}
-            
-            {# 判斷分類標籤 #}
+
+            {# 判斷分類標籤（select 型欄位要取 .label / .name，不能印整包物件） #}
             {% if row.category %}
-              <span class="badge badge-category">{{ row.category.name|default(row.category) }}</span>
+              <span class="badge badge-category">{{ t(row.category_zh.label|default(row.category_zh), row.category.name|default(row.category)) }}</span>
             {% endif %}
           </div>
         </div>
 
         <!-- 卡片內容 -->
         <div class="vet-card-content">
-          <h3 class="vet-card-title">{{ row.name }}</h3>
-          
+          <h3 class="vet-card-title">{{ t(row.name_zh, row.name) }}</h3>
+
           {# 注意：HubDB截圖中未看到 description，此處預留欄位呼叫 #}
-          <p class="vet-card-desc">{{ row.description }}</p>
-          
+          <p class="vet-card-desc">{{ t(row.description_zh, row.description) }}</p>
+
           <!-- 卡片資訊 (時間、價格) -->
           <div class="vet-card-meta">
             {% if row.duration %}
               <span class="meta-item duration">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-                {{ row.duration }}
+                {{ t(row.duration_zh, row.duration) }}
               </span>
             {% endif %}
-            
+
             {% if module.show_price and row.price %}
               <span class="meta-item price">{{ row.price }}</span>
             {% endif %}
           </div>
-          
+
           <!-- 卡片按鈕 -->
-          <a href="#" class="vet-book-btn">Book Now &rarr;</a>
+          <a href="#" class="vet-book-btn">{{ t("立即預約", "Book Now") }} &rarr;</a>
         </div>
       </div>
     {% endfor %}
   </div>
 
   <!-- 底部查看全部按鈕 -->
-  {% if module.cta_text %}
+  {% if module.cta_text or module.cta_text_zh %}
     <div class="vet-footer-action">
       <a href="{{ module.cta_url.href }}" class="vet-view-all-btn"
         {% if module.cta_url.open_in_new_tab %}target="_blank"{% endif %}
         {% if module.cta_url.rel %}rel="{{ module.cta_url.rel }}"{% endif %}>
-        {{ module.cta_text }} &rarr;
+        {{ t(module.cta_text_zh, module.cta_text) }} &rarr;
       </a>
     </div>
   {% endif %}

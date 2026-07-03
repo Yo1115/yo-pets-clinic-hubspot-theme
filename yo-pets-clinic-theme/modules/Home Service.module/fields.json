@@ -1,4 +1,22 @@
 [ {
+  "name" : "section_title_zh",
+  "label" : "Section Title（中文）",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "display_width" : null,
+  "type" : "text",
+  "default" : "值得信賴的專業照護"
+}, {
+  "name" : "section_title",
+  "label" : "Section Title (English)",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "display_width" : null,
+  "type" : "text",
+  "default" : "Trusted Professional Care"
+}, {
   "id" : "526ef37f-b6d6-8f78-78ad-ba54e4780e77",
   "name" : "badge_group",
   "label" : "badge group",
@@ -37,9 +55,25 @@
     "display_width" : null,
     "type" : "text"
   }, {
+    "name" : "badge_label_zh",
+    "label" : "Badge Label（中文）",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "display_width" : null,
+    "type" : "text"
+  }, {
     "id" : "316c5013-9c8b-a91e-824b-8769586467f2",
     "name" : "badge_label",
-    "label" : "badge_label",
+    "label" : "Badge Label (English)",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "display_width" : null,
+    "type" : "text"
+  }, {
+    "name" : "badge_subtext_zh",
+    "label" : "Badge Subtext（中文）",
     "required" : false,
     "locked" : false,
     "allow_new_line" : false,
@@ -48,7 +82,7 @@
   }, {
     "id" : "4a8051c3-9901-752b-9b7f-d85fa4e1e09e",
     "name" : "badge_subtext",
-    "label" : "badge_subtext",
+    "label" : "Badge Subtext (English)",
     "required" : false,
     "locked" : false,
     "allow_new_line" : false,
