@@ -16,7 +16,8 @@
       "name": "mobile",
       "mediaQuery": "@media (max-width: 767px)",
       "previewWidth": {
-        "value": 477
+        "value": 477,
+        "units": "px"
       }
     }
   ]

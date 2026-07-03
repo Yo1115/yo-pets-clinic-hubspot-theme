@@ -1,3 +1,31 @@
+{# A6：套用 theme-level settings（標題色 / 品牌色 / 按鈕圓角） #}
+{% require_css %}
+<style>
+  .vet-services-section .vet-section-title {
+    color: {{ theme.heading_color.color }};
+  }
+  .vet-services-section .meta-item.price {
+    color: {{ theme.primary_color.color }};
+  }
+  .vet-services-section .vet-book-btn {
+    background-color: {{ theme.primary_color.color }};
+    border-radius: {{ theme.button_border_radius }}px;
+  }
+  .vet-services-section .vet-book-btn:hover {
+    background-color: {{ theme.secondary_color.color }};
+  }
+  .vet-services-section .vet-view-all-btn {
+    border-color: {{ theme.primary_color.color }};
+    color: {{ theme.primary_color.color }};
+    border-radius: {{ theme.button_border_radius }}px;
+  }
+  .vet-services-section .vet-view-all-btn:hover {
+    background-color: {{ theme.primary_color.color }};
+    color: #fff;
+  }
+</style>
+{% end_require_css %}
+
 <section class="vet-services-section">
   <!-- Section 標頭 -->
   <div class="vet-header-container">

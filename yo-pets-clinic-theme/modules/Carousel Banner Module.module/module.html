@@ -38,6 +38,15 @@
   {% elif module.style.text_alignment == 'right' %}
   #hero-{{ name }} .slide-content { margin-left: auto; }
   {% endif %}
+
+  /* A6：套用 theme-level settings（品牌色 / 輔助色 / 按鈕圓角） */
+  #hero-{{ name }} .slide-btn {
+    background-color: {{ theme.primary_color.color }};
+    border-radius: {{ theme.button_border_radius }}px;
+  }
+  #hero-{{ name }} .slide-btn:hover {
+    background-color: {{ theme.secondary_color.color }};
+  }
 </style>
 {% end_require_css %}
 
