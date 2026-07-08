@@ -73,12 +73,20 @@
 
     <div class="ypc-header__actions">
 
-      {# Language switcher：hs-skip-lang-url-rewrite 防止 HubSpot 自動改寫網址（?hsLang） #}
+      {# Language switcher：用 HubSpot 的 content.translated_content 取各語言變體的「真實網址」
+         （absolute_url），不再猜 /en 前綴，避免 slug 不符時 404。
+         目前頁面本身不在 translated_content 內，用 html_lang 另外標為 active。
+         hs-skip-lang-url-rewrite 防止 HubSpot 自動改寫網址（?hsLang）。 #}
+      {% set lang_label = {"zh-tw": "繁中", "en": "EN"} %}
       <div class="ypc-header__lang" aria-label="{{ t('語言切換', 'Language switcher') }}">
-        <a href="{{ zh_path }}"
-           class="hs-skip-lang-url-rewrite {% if is_zh %}is-active{% endif %}">繁中</a>
-        <a href="{{ en_path }}"
-           class="hs-skip-lang-url-rewrite {% if not is_zh %}is-active{% endif %}">EN</a>
+        {# 目前語言（active） #}
+        <a href="{{ request.path }}" class="hs-skip-lang-url-rewrite is-active">{{ lang_label[html_lang] or html_lang|upper }}</a>
+        {# 其他已發布的語言變體，連到 HubSpot 提供的實際網址 #}
+        {% for variant in content.translated_content.values() %}
+          {% if variant.published %}
+            <a href="{{ variant.absolute_url }}" class="hs-skip-lang-url-rewrite">{{ lang_label[variant.language] or variant.language|upper }}</a>
+          {% endif %}
+        {% endfor %}
       </div>
 
       {# CTA #}
