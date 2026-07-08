@@ -1,0 +1,85 @@
+<!--
+  templateType: global_partial
+  label: "Yo Pets Clinic Global Footer"
+  isAvailableForNewContent: false
+-->
+{# A5 全域 Footer：診所資訊 / 快速連結 / 營業時間 / 版權列。
+   與 global-header.html 同一套 ypc- 前綴與品牌配色。
+   A6：背景 / 文字 / hover 色改由 theme-level settings 控制。
+   A7 雙語：文字用 t() 依 html_lang 切換，連結依語言帶 /en 前綴。 #}
+
+{% set is_zh = html_lang == "zh-tw" %}
+{% macro t(zh, en) %}{% if html_lang == "zh-tw" and zh %}{{ zh }}{% else %}{{ en }}{% endif %}{% endmacro %}
+{% set nav_prefix = "" if is_zh else "/en" %}
+
+<style>
+  .ypc-footer { background-color: {{ theme.footer_bg_color.color }}; color: {{ theme.footer_text_color.color }}; font-size: 14px; }
+  .ypc-footer__container { max-width: 1200px; margin: 0 auto; padding: 48px 24px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px; }
+  .ypc-footer__brand-title { font-size: 18px; font-weight: 600; color: #ffffff; margin: 0 0 4px; }
+  .ypc-footer__brand-subtitle { font-size: 11px; color: {{ theme.secondary_color.color }}; letter-spacing: 0.5px; margin: 0 0 12px; }
+  .ypc-footer h4 { font-size: 14px; font-weight: 600; color: #ffffff; margin: 0 0 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .ypc-footer ul { list-style: none; margin: 0; padding: 0; }
+  .ypc-footer li { margin-bottom: 8px; }
+  .ypc-footer a { color: {{ theme.footer_text_color.color }}; text-decoration: none; }
+  .ypc-footer a:hover { color: {{ theme.secondary_color.color }}; }
+  .ypc-footer__bottom { border-top: 1px solid #374151; margin-top: 16px; }
+  .ypc-footer__bottom-inner { max-width: 1200px; margin: 0 auto; padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 13px; color: {{ theme.footer_text_color.color }}; }
+  .ypc-footer__social { display: flex; gap: 16px; }
+</style>
+
+<footer class="ypc-footer">
+  <div class="ypc-footer__container">
+
+    {# 品牌與簡介 #}
+    <div>
+      <p class="ypc-footer__brand-title">🐾 PawClinic</p>
+      <p class="ypc-footer__brand-subtitle">{{ t("寵物專科診所", "PET VETERINARY CLINIC") }}</p>
+      <p>{{ t("全年無休，以專業獸醫團隊悉心照護您的毛小孩。", "Caring for your pets with professional veterinary services, 7 days a week.") }}</p>
+    </div>
+
+    {# 快速連結：對應 A5 的 5 個頁面 #}
+    <div>
+      <h4>{{ t("快速連結", "Quick Links") }}</h4>
+      <ul>
+        <li><a href="{{ '/' if is_zh else '/en' }}">{{ t("首頁", "Home") }}</a></li>
+        <li><a href="{{ nav_prefix }}/services">{{ t("服務項目", "Services") }}</a></li>
+        <li><a href="{{ nav_prefix }}/our-doctors">{{ t("醫療團隊", "Our Doctors") }}</a></li>
+        <li><a href="{{ nav_prefix }}/contact">{{ t("聯絡我們", "Contact") }}</a></li>
+        <li><a href="{{ nav_prefix }}/campaign">{{ t("活動專區", "Campaign") }}</a></li>
+      </ul>
+    </div>
+
+    {# 營業時間 #}
+    <div>
+      <h4>{{ t("營業時間", "Opening Hours") }}</h4>
+      <ul>
+        <li>{{ t("週一至週五：9:00 – 21:00", "Mon – Fri: 9:00 – 21:00") }}</li>
+        <li>{{ t("週六、週日：10:00 – 18:00", "Sat – Sun: 10:00 – 18:00") }}</li>
+        <li>{{ t("急診：24 小時全年無休", "Emergency: 24 / 7") }}</li>
+      </ul>
+    </div>
+
+    {# 聯絡資訊 #}
+    <div>
+      <h4>{{ t("聯絡資訊", "Contact") }}</h4>
+      <ul>
+        <li>📍 {{ t("台北市寵物照護路 123 號", "123 Pet Care Road, Taipei") }}</li>
+        <li>📞 (02) 1234-5678</li>
+        <li>✉️ hello@pawclinic.example</li>
+      </ul>
+    </div>
+
+  </div>
+
+  {# 版權列 #}
+  <div class="ypc-footer__bottom">
+    <div class="ypc-footer__bottom-inner">
+      <span>© {{ year }} PawClinic. {{ t("版權所有。", "All rights reserved.") }}</span>
+      <span class="ypc-footer__social">
+        <a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://line.me" target="_blank" rel="noopener">LINE</a>
+      </span>
+    </div>
+  </div>
+</footer>

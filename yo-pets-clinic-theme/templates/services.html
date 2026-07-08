@@ -1,0 +1,39 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  label: Services
+  screenshotPath: ../images/template-previews/home.png
+-->
+{% extends "./base.html" %}
+
+{% block body %}
+
+{% dnd_area "dnd_area"
+  label="Main section",
+  class="body-container body-container--services"
+%}
+
+  {# 頁面標題 #}
+  {% dnd_section %}
+    {% dnd_module
+      path="@hubspot/rich_text",
+      html='<div style="text-align: center; padding: 32px 16px;"><h1>Our Services</h1><p>Comprehensive pet care, from routine checkups to advanced treatments.</p></div>'
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_section %}
+
+  {# 服務卡片（重用既有 Services Cards Module，資料來源 HubDB） #}
+  {% dnd_section %}
+    {% dnd_module
+      path="../modules/Services Cards Module",
+      width=12,
+      offset=0,
+      section_label="What We Offer",
+      section_title="Comprehensive Pet Care",
+      section_subtitle="From routine checkups to advanced treatments — everything your pet needs under one roof."
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_section %}
+
+{% end_dnd_area %}
+{% endblock body %}

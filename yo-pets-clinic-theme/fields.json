@@ -1,5 +1,64 @@
 [
   {
+    "type": "color",
+    "name": "primary_color",
+    "label": "主色調（品牌色）",
+    "default": {
+      "color": "#2E7D32",
+      "opacity": 100
+    },
+    "help_text": "用於按鈕與強調元素的主要品牌色"
+  },
+  {
+    "type": "color",
+    "name": "secondary_color",
+    "label": "輔助色",
+    "default": {
+      "color": "#81C784",
+      "opacity": 100
+    },
+    "help_text": "用於 hover 效果的輔助色彩"
+  },
+  {
+    "type": "color",
+    "name": "heading_color",
+    "label": "標題文字色",
+    "default": {
+      "color": "#1A3C1A",
+      "opacity": 100
+    },
+    "help_text": "H1~H3 標題的文字顏色"
+  },
+  {
+    "type": "color",
+    "name": "footer_bg_color",
+    "label": "Footer 背景色",
+    "default": {
+      "color": "#1A3C1A",
+      "opacity": 100
+    },
+    "help_text": "Global Footer 的背景顏色"
+  },
+  {
+    "type": "color",
+    "name": "footer_text_color",
+    "label": "Footer 文字色",
+    "default": {
+      "color": "#E8F5E9",
+      "opacity": 100
+    },
+    "help_text": "Footer 內所有文字的顏色"
+  },
+  {
+    "type": "number",
+    "name": "button_border_radius",
+    "label": "按鈕圓角大小 (px)",
+    "default": 6,
+    "min": 0,
+    "max": 50,
+    "help_text": "按鈕四個角的圓弧半徑"
+  },
+  {
     "label": "Global colors",
     "name": "global_colors",
     "type": "group",
@@ -8,7 +67,6 @@
         "label": "Primary",
         "name": "primary",
         "type": "color",
-        "alternate_names": ["primary_color"],
         "visibility": {
           "hidden_subfields": {
             "opacity": true
@@ -27,7 +85,6 @@
         "label": "Secondary",
         "name": "secondary",
         "type": "color",
-        "alternate_names": ["secondary_color"],
         "visibility": {
           "hidden_subfields": {
             "opacity": true

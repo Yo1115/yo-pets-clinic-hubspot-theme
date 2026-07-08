@@ -4,6 +4,13 @@
   padding: 50px 0;
 }
 
+.trust-badges-title {
+  text-align: center;
+  font-size: 28px;
+  font-weight: 600;
+  margin: 0 0 32px;
+}
+
 .trust-badges-container {
   display: flex;
   flex-wrap: wrap; /* 允許換行 */
