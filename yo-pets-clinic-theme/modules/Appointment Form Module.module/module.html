@@ -2,6 +2,8 @@
    表單為自刻 HTML + Forms API 送出，標籤/placeholder/按鈕在此翻譯即可，
    form ID 維持單一（select 的 value 是資料值、進 HubSpot contact 屬性，保持英文不翻）。 #}
 {% macro t(zh, en) %}{% if html_lang == "zh-tw" and zh %}{{ zh }}{% else %}{{ en }}{% endif %}{% endmacro %}
+{# Portal / Form ID 來自全站設定檔 partials/site-config.html #}
+{% import "yo-pets-clinic-theme/partials/site-config.html" as site %}
 
 <div class="appointment-module-wrapper">
 
@@ -30,8 +32,8 @@
 
   <!-- 表單卡片區塊 -->
   <div class="form-card-container">
-    <!-- 上傳前填入實際 Portal ID 與表單 GUID（值見本機 HUBSPOT_ACCOUNT.local.md，未提交） -->
-    <form id="customAppointmentForm" data-portal-id="__HS_PORTAL_ID__" data-form-id="__HS_FORM_ID__">
+    <!-- Portal ID / Form ID 來自 partials/site-config.html（全站單一設定來源） -->
+    <form id="customAppointmentForm" data-portal-id="{{ site.portal_id() }}" data-form-id="{{ site.form_id() }}">
 
       <!-- ================= Step 1: Your Details ================= -->
       <div class="form-step active" id="form-step-1">
@@ -155,7 +157,7 @@
   <!-- 底部 Debug Info -->
   <div class="module-debug-info">
     <span class="status-dot"></span>
-    HubSpot Form Module — formId: <span class="highlight">__HS_FORM_ID__</span> | portalId: __HS_PORTAL_ID__
+    HubSpot Form Module — formId: <span class="highlight">{{ site.form_id() }}</span> | portalId: {{ site.portal_id() }}
   </div>
 
 </div>

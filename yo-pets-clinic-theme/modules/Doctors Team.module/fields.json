@@ -1,0 +1,159 @@
+[ {
+  "name" : "section_title_zh",
+  "label" : "Section Title（中文）",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "default" : "專業醫療團隊"
+}, {
+  "name" : "section_title",
+  "label" : "Section Title (English)",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "default" : "Meet Our Veterinary Team"
+}, {
+  "name" : "section_subtitle_zh",
+  "label" : "Section Subtitle（中文）",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "default" : "由經驗豐富的獸醫師與護理團隊為您的毛孩把關"
+}, {
+  "name" : "section_subtitle",
+  "label" : "Section Subtitle (English)",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "default" : "Experienced vets and nurses caring for your companions"
+}, {
+  "name" : "columns",
+  "label" : "Columns per row",
+  "required" : false,
+  "locked" : false,
+  "display" : "select",
+  "choices" : [ [ "2", "2 columns" ], [ "3", "3 columns" ], [ "4", "4 columns" ] ],
+  "type" : "choice",
+  "default" : "3",
+  "tab" : "STYLE"
+}, {
+  "name" : "card_bg_color",
+  "label" : "Card Background",
+  "required" : false,
+  "locked" : false,
+  "type" : "color",
+  "default" : {
+    "color" : "#ffffff",
+    "opacity" : 100
+  },
+  "tab" : "STYLE"
+}, {
+  "name" : "accent_color",
+  "label" : "Accent Color (name / title)",
+  "required" : false,
+  "locked" : false,
+  "type" : "color",
+  "default" : {
+    "color" : "#2b7a78",
+    "opacity" : 100
+  },
+  "tab" : "STYLE"
+}, {
+  "name" : "doctors",
+  "label" : "Doctors",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : null,
+    "max" : null,
+    "sorting_label_field" : null,
+    "default" : null
+  },
+  "children" : [ {
+    "name" : "photo",
+    "label" : "Photo",
+    "required" : false,
+    "locked" : false,
+    "responsive" : true,
+    "resizable" : true,
+    "show_loading" : false,
+    "type" : "image",
+    "default" : {
+      "size_type" : "auto",
+      "src" : "",
+      "alt" : null,
+      "loading" : "lazy"
+    }
+  }, {
+    "name" : "full_name_zh",
+    "label" : "Name（中文）",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text"
+  }, {
+    "name" : "full_name",
+    "label" : "Name (English)",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text"
+  }, {
+    "name" : "title_zh",
+    "label" : "Title / Specialty（中文）",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text"
+  }, {
+    "name" : "title",
+    "label" : "Title / Specialty (English)",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text"
+  }, {
+    "name" : "bio_zh",
+    "label" : "Bio（中文）",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : true,
+    "type" : "text"
+  }, {
+    "name" : "bio",
+    "label" : "Bio (English)",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : true,
+    "type" : "text"
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "type" : "group",
+  "default" : [ {
+    "full_name_zh" : "王小明 醫師",
+    "full_name" : "Dr. Ming Wang",
+    "title_zh" : "院長 · 內科",
+    "title" : "Director · Internal Medicine",
+    "bio_zh" : "從業 15 年，專精犬貓內科與老年照護。",
+    "bio" : "15 years of experience in canine & feline internal and geriatric care."
+  }, {
+    "full_name_zh" : "李美華 醫師",
+    "full_name" : "Dr. Mei-Hua Li",
+    "title_zh" : "外科 · 牙科",
+    "title" : "Surgery · Dentistry",
+    "bio_zh" : "專精軟組織外科與寵物牙科治療。",
+    "bio" : "Specialist in soft-tissue surgery and pet dentistry."
+  }, {
+    "full_name_zh" : "陳建志 醫師",
+    "full_name" : "Dr. Chien-Chih Chen",
+    "title_zh" : "影像 · 急診",
+    "title" : "Imaging · Emergency",
+    "bio_zh" : "負責超音波影像診斷與 24 小時急診。",
+    "bio" : "Ultrasound imaging and 24-hour emergency care."
+  } ]
+} ]

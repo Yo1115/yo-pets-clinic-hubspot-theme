@@ -1,0 +1,23 @@
+{# A7 雙語：t() 依 html_lang 選中/英欄位值，中文欄空白時回退英文 #}
+{% macro t(zh, en) %}{% if html_lang == "zh-tw" and zh %}{{ zh }}{% else %}{{ en }}{% endif %}{% endmacro %}
+
+<section class="opening-hours">
+  {% if module.section_title_zh or module.section_title %}
+    <h2 class="opening-hours__title" style="color: {{ module.accent_color.color }};">
+      {{ t(module.section_title_zh, module.section_title) }}
+    </h2>
+  {% endif %}
+
+  <ul class="opening-hours__list" style="--oh-accent: {{ module.accent_color.color }};">
+    {% for row in module.rows %}
+      <li class="opening-hours__row{% if row.closed %} is-closed{% endif %}">
+        <span class="opening-hours__day">{{ t(row.day_zh, row.day) }}</span>
+        <span class="opening-hours__hours">{{ t(row.hours_zh, row.hours) }}</span>
+      </li>
+    {% endfor %}
+  </ul>
+
+  {% if module.note_zh or module.note %}
+    <p class="opening-hours__note">{{ t(module.note_zh, module.note) }}</p>
+  {% endif %}
+</section>

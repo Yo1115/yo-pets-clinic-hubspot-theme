@@ -77,6 +77,14 @@
       "loading" : "lazy"
     }
   }, {
+    "name" : "slide_badge_zh",
+    "label" : "Slide Badge（中文）",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "display_width" : null,
+    "type" : "text"
+  }, {
     "id" : "12c83a1f-fcc7-9e26-561e-b51a36a5bd9c",
     "name" : "slide_badge",
     "label" : "slide_badge",
@@ -87,6 +95,13 @@
     "type" : "text",
     "default" : "🏥 Open 7 Days a Week"
   }, {
+    "name" : "slide_headline_zh",
+    "label" : "Slide Headline（中文）",
+    "required" : false,
+    "locked" : false,
+    "display_width" : null,
+    "type" : "richtext"
+  }, {
     "id" : "2e705fd6-3fa0-308c-79eb-c462a56e0e96",
     "name" : "slide_headline",
     "label" : "slide_headline",
@@ -95,9 +110,25 @@
     "display_width" : null,
     "type" : "richtext"
   }, {
+    "name" : "slide_subtext_zh",
+    "label" : "Slide Subtext（中文）",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "display_width" : null,
+    "type" : "text"
+  }, {
     "id" : "e8f18af0-8bdb-8d6d-a50e-c6b6b8032085",
     "name" : "slide_subtext",
     "label" : "slide_subtext",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "display_width" : null,
+    "type" : "text"
+  }, {
+    "name" : "slide_cta_text_zh",
+    "label" : "Slide CTA Text（中文）",
     "required" : false,
     "locked" : false,
     "allow_new_line" : false,

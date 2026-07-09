@@ -10,7 +10,10 @@
 
 {% set is_zh = html_lang == "zh-tw" %}
 {% macro t(zh, en) %}{% if html_lang == "zh-tw" and zh %}{{ zh }}{% else %}{{ en }}{% endif %}{% endmacro %}
-{% set nav_prefix = "" if is_zh else "/en" %}
+
+{# 連結集中在 partials/site-config.html，與 header 同一來源。 #}
+{% import "yo-pets-clinic-theme/partials/site-config.html" as site %}
+{% macro loc(path) %}{% if is_zh %}{{ path }}{% else %}{{ "/en" if path == "/" else "/en" ~ path }}{% endif %}{% endmacro %}
 
 <style>
   .ypc-footer { background-color: {{ theme.footer_bg_color.color }}; color: {{ theme.footer_text_color.color }}; font-size: 14px; }
@@ -41,11 +44,11 @@
     <div>
       <h4>{{ t("快速連結", "Quick Links") }}</h4>
       <ul>
-        <li><a href="{{ '/' if is_zh else '/en' }}">{{ t("首頁", "Home") }}</a></li>
-        <li><a href="{{ nav_prefix }}/services">{{ t("服務項目", "Services") }}</a></li>
-        <li><a href="{{ nav_prefix }}/our-doctors">{{ t("醫療團隊", "Our Doctors") }}</a></li>
-        <li><a href="{{ nav_prefix }}/contact">{{ t("聯絡我們", "Contact") }}</a></li>
-        <li><a href="{{ nav_prefix }}/campaign">{{ t("活動專區", "Campaign") }}</a></li>
+        <li><a href="{{ loc(site.nav_home_url()) }}">{{ t("首頁", "Home") }}</a></li>
+        <li><a href="{{ loc(site.nav_services_url()) }}">{{ t("服務項目", "Services") }}</a></li>
+        <li><a href="{{ loc(site.nav_doctors_url()) }}">{{ t("醫療團隊", "Our Doctors") }}</a></li>
+        <li><a href="{{ loc(site.nav_contact_url()) }}">{{ t("聯絡我們", "Contact") }}</a></li>
+        <li><a href="{{ loc(site.nav_campaign_url()) }}">{{ t("活動專區", "Campaign") }}</a></li>
       </ul>
     </div>
 

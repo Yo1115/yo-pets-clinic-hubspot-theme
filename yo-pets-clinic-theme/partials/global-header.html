@@ -12,18 +12,18 @@
 {% set is_zh = html_lang == "zh-tw" %}
 {% macro t(zh, en) %}{% if html_lang == "zh-tw" and zh %}{{ zh }}{% else %}{{ en }}{% endif %}{% endmacro %}
 
-{# 目前路徑的中/英對應網址：zh_path 給「繁體中文」連結、en_path 給「English」連結，
-   切換語言時停留在同一頁而不是跳回首頁 #}
+{# 所有導覽連結集中在 partials/site-config.html，改一處全站生效。
+   loc()：中文頁用原路徑、英文頁自動加 /en 前綴。 #}
+{% import "yo-pets-clinic-theme/partials/site-config.html" as site %}
+{% macro loc(path) %}{% if is_zh %}{{ path }}{% else %}{{ "/en" if path == "/" else "/en" ~ path }}{% endif %}{% endmacro %}
+
+{# zh_path：把當前網址正規化成「中文（主語言）路徑」，用來和 site_config 的設定值比對做 nav active。 #}
 {% set zh_path = request.path %}
 {% if request.path == "/en" %}
   {% set zh_path = "/" %}
 {% elif request.path is string_startingwith "/en/" %}
   {% set zh_path = request.path|replace("/en/", "/") %}
 {% endif %}
-{% set en_path = "/en" if zh_path == "/" else "/en" ~ zh_path %}
-
-{# nav active 判斷用去掉 /en 前綴後的路徑，中英頁行為一致 #}
-{% set nav_prefix = "" if is_zh else "/en" %}
 
 <style>
   .ypc-header { background-color: #ffffff; border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 100; }
@@ -52,7 +52,7 @@
   <div class="ypc-header__container">
 
     {# Logo #}
-    <a href="{{ '/' if is_zh else '/en' }}" class="ypc-header__logo">
+    <a href="{{ loc(site.nav_home_url()) }}" class="ypc-header__logo">
       <span class="ypc-header__logo-icon">🐾</span>
       <span>
         <span class="ypc-header__logo-title">PawClinic</span><br>
@@ -63,11 +63,11 @@
     {# 導覽列：對應 A5 的 5 個頁面，連結與 active 判斷依語言帶 /en 前綴 #}
     <nav class="ypc-header__nav" aria-label="{{ t('主導覽', 'Main navigation') }}">
       <ul>
-        <li><a href="{{ '/' if is_zh else '/en' }}" {% if zh_path == "/" %}class="active"{% endif %}>{{ t("首頁", "Home") }}</a></li>
-        <li><a href="{{ nav_prefix }}/services" {% if zh_path == "/services" %}class="active"{% endif %}>{{ t("服務項目", "Services") }}</a></li>
-        <li><a href="{{ nav_prefix }}/our-doctors" {% if zh_path == "/our-doctors" %}class="active"{% endif %}>{{ t("醫療團隊", "Our Doctors") }}</a></li>
-        <li><a href="{{ nav_prefix }}/contact" {% if zh_path == "/contact" %}class="active"{% endif %}>{{ t("聯絡我們", "Contact") }}</a></li>
-        <li><a href="{{ nav_prefix }}/campaign" {% if zh_path == "/campaign" %}class="active"{% endif %}>{{ t("活動專區", "Campaign") }}</a></li>
+        <li><a href="{{ loc(site.nav_home_url()) }}" {% if zh_path == site.nav_home_url() %}class="active"{% endif %}>{{ t("首頁", "Home") }}</a></li>
+        <li><a href="{{ loc(site.nav_services_url()) }}" {% if zh_path == site.nav_services_url() %}class="active"{% endif %}>{{ t("服務項目", "Services") }}</a></li>
+        <li><a href="{{ loc(site.nav_doctors_url()) }}" {% if zh_path == site.nav_doctors_url() %}class="active"{% endif %}>{{ t("醫療團隊", "Our Doctors") }}</a></li>
+        <li><a href="{{ loc(site.nav_contact_url()) }}" {% if zh_path == site.nav_contact_url() %}class="active"{% endif %}>{{ t("聯絡我們", "Contact") }}</a></li>
+        <li><a href="{{ loc(site.nav_campaign_url()) }}" {% if zh_path == site.nav_campaign_url() %}class="active"{% endif %}>{{ t("活動專區", "Campaign") }}</a></li>
       </ul>
     </nav>
 
@@ -90,7 +90,7 @@
       </div>
 
       {# CTA #}
-      <a href="{{ nav_prefix }}/contact" class="ypc-header__cta">{{ t("立即預約", "Book Appointment Today") }}</a>
+      <a href="{{ loc(site.booking_url()) }}" class="ypc-header__cta">{{ t("立即預約", "Book Appointment Today") }}</a>
 
     </div>
 
