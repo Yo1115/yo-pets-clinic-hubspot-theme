@@ -1,0 +1,19 @@
+{# ============================================================
+   站台設定 Site Config — 全站唯一設定來源（就是這一個檔案）
+   改這裡一次，header / footer / 預約表單全站同步生效。
+   用法：其他檔案 {% import "yo-pets-clinic-theme/partials/site-config.html" as site %}
+        再呼叫 {{ site.nav_services_url() }} 等。
+   規則：URL 一律填「中文（主語言）」路徑，英文頁由各檔的 loc() 自動加 /en 前綴。
+   ============================================================ #}
+
+{# --- 導覽 / 連結（中文主路徑，實際結構為 /yo-/-<slug>）--- #}
+{% macro nav_home_url() %}/yo-/-home{% endmacro %}
+{% macro nav_services_url() %}/yo-/-services{% endmacro %}
+{% macro nav_doctors_url() %}/yo-/-our-doctors{% endmacro %}
+{% macro nav_contact_url() %}/yo-/-contact{% endmacro %}
+{% macro nav_campaign_url() %}/yo-/-campaign{% endmacro %}
+{% macro booking_url() %}/yo-/-contact{% endmacro %}
+
+{# --- HubSpot 整合 ID（預約表單用；非機密，會出現在前台渲染結果）--- #}
+{% macro portal_id() %}__HS_PORTAL_ID__{% endmacro %}
+{% macro form_id() %}__HS_FORM_ID__{% endmacro %}

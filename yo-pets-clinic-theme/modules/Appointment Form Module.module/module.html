@@ -1,98 +1,105 @@
+{# A7 雙語：t() 依 html_lang 選中/英值，中文值空白時回退英文。
+   表單為自刻 HTML + Forms API 送出，標籤/placeholder/按鈕在此翻譯即可，
+   form ID 維持單一（select 的 value 是資料值、進 HubSpot contact 屬性，保持英文不翻）。 #}
+{% macro t(zh, en) %}{% if html_lang == "zh-tw" and zh %}{{ zh }}{% else %}{{ en }}{% endif %}{% endmacro %}
+{# Portal / Form ID 來自全站設定檔 partials/site-config.html #}
+{% import "yo-pets-clinic-theme/partials/site-config.html" as site %}
+
 <div class="appointment-module-wrapper">
-  
+
   <!-- 模組標頭 -->
   <div class="appointment-header">
     <div class="badge-tag">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-      HubSpot Form Module
+      {{ t("線上預約表單", "HubSpot Form Module") }}
     </div>
-    <h2>{{ module.section_title | default("Book a Clinic Appointment") }}</h2>
-    <p class="subtitle">{{ module.section_subtitle | default("Fill in the details below and our team will confirm your slot within a few hours. <br>For same-day or emergency visits, please call us directly.") }}</p>
+    <h2>{{ t(module.section_title_zh, module.section_title | default("Book a Clinic Appointment")) }}</h2>
+    <p class="subtitle">{{ t(module.section_subtitle_zh, module.section_subtitle | default("Fill in the details below and our team will confirm your slot within a few hours. <br>For same-day or emergency visits, please call us directly.")) }}</p>
   </div>
 
   <!-- 步驟進度條 -->
   <div class="step-indicator">
     <div class="step active" id="indicator-step-1">
       <div class="step-number">1</div>
-      <div class="step-label">Your Details</div>
+      <div class="step-label">{{ t("基本資料", "Your Details") }}</div>
     </div>
     <div class="step-line"></div>
     <div class="step" id="indicator-step-2">
       <div class="step-number">2</div>
-      <div class="step-label">Appointment</div>
+      <div class="step-label">{{ t("預約時段", "Appointment") }}</div>
     </div>
   </div>
 
   <!-- 表單卡片區塊 -->
   <div class="form-card-container">
-    <!-- 上傳前填入實際 Portal ID 與表單 GUID（值見本機 HUBSPOT_ACCOUNT.local.md，未提交） -->
-    <form id="customAppointmentForm" data-portal-id="__HS_PORTAL_ID__" data-form-id="__HS_FORM_ID__">
-      
+    <!-- Portal ID / Form ID 來自 partials/site-config.html（全站單一設定來源） -->
+    <form id="customAppointmentForm" data-portal-id="{{ site.portal_id() }}" data-form-id="{{ site.form_id() }}">
+
       <!-- ================= Step 1: Your Details ================= -->
       <div class="form-step active" id="form-step-1">
-        <h3 class="step-title">Your Information</h3>
-        
+        <h3 class="step-title">{{ t("您的資料", "Your Information") }}</h3>
+
         <div class="form-row">
           <div class="form-group">
-            <label for="fullName">Full Name *</label>
-            <input type="text" id="fullName" name="fullName" placeholder="Jane Smith" required>
+            <label for="fullName">{{ t("姓名", "Full Name") }} *</label>
+            <input type="text" id="fullName" name="fullName" placeholder="{{ t('王小明', 'Jane Smith') }}" required>
           </div>
           <div class="form-group">
-            <label for="phoneNumber">Phone Number *</label>
-            <input type="tel" id="phoneNumber" name="phoneNumber" placeholder="(555) 000-0000" required>
+            <label for="phoneNumber">{{ t("聯絡電話", "Phone Number") }} *</label>
+            <input type="tel" id="phoneNumber" name="phoneNumber" placeholder="{{ t('0912-345-678', '(555) 000-0000') }}" required>
           </div>
         </div>
 
         <div class="form-group">
-          <label for="emailAddress">Email Address *</label>
+          <label for="emailAddress">{{ t("電子信箱", "Email Address") }} *</label>
           <input type="email" id="emailAddress" name="emailAddress" placeholder="example@email.com" required>
         </div>
 
         <div class="form-row">
           <div class="form-group">
-            <label for="petType">Pet Type *</label>
+            <label for="petType">{{ t("寵物種類", "Pet Type") }} *</label>
             <select id="petType" name="petType" required>
-              <option value="" disabled selected>Select pet type...</option>
-              <option value="Dog">Dog</option>
-              <option value="Cat">Cat</option>
-              <option value="Rabbit">Rabbit</option>
-              <option value="Guinea Pig">Guinea Pig</option>
-              <option value="Other">Other</option>
+              <option value="" disabled selected>{{ t("請選擇寵物種類…", "Select pet type...") }}</option>
+              <option value="Dog">{{ t("狗", "Dog") }}</option>
+              <option value="Cat">{{ t("貓", "Cat") }}</option>
+              <option value="Rabbit">{{ t("兔子", "Rabbit") }}</option>
+              <option value="Guinea Pig">{{ t("天竺鼠", "Guinea Pig") }}</option>
+              <option value="Other">{{ t("其他", "Other") }}</option>
             </select>
           </div>
           <div class="form-group">
-            <label for="petName">Pet's Name</label>
-            <input type="text" id="petName" name="petName" placeholder="Buddy">
+            <label for="petName">{{ t("寵物名字", "Pet's Name") }}</label>
+            <input type="text" id="petName" name="petName" placeholder="{{ t('毛毛', 'Buddy') }}">
           </div>
         </div>
 
-        <button type="button" class="btn-primary" id="btn-next">Next: Choose Appointment &rarr;</button>
+        <button type="button" class="btn-primary" id="btn-next">{{ t("下一步：選擇預約時段", "Next: Choose Appointment") }} &rarr;</button>
       </div>
 
       <!-- ================= Step 2: Appointment ================= -->
       <div class="form-step" id="form-step-2" style="display: none;">
-        <h3 class="step-title">Appointment Details</h3>
-        
+        <h3 class="step-title">{{ t("預約資訊", "Appointment Details") }}</h3>
+
         <div class="form-group">
-          <label for="serviceType">Service Type *</label>
+          <label for="serviceType">{{ t("服務項目", "Service Type") }} *</label>
           <select id="serviceType" name="serviceType" required>
-            <option value="" disabled selected>Select service...</option>
+            <option value="" disabled selected>{{ t("請選擇服務項目…", "Select service...") }}</option>
             <!-- 純手動選項，你可以自由增減 -->
-            <option value="General Checkup">General Checkup</option>
-            <option value="Vaccination">Vaccination</option>
-            <option value="Dental Cleaning">Dental Cleaning</option>
-            <option value="Surgery">Surgery</option>
-            <option value="Emergency Care">Emergency Care</option>
+            <option value="General Checkup">{{ t("一般健檢", "General Checkup") }}</option>
+            <option value="Vaccination">{{ t("疫苗接種", "Vaccination") }}</option>
+            <option value="Dental Cleaning">{{ t("洗牙", "Dental Cleaning") }}</option>
+            <option value="Surgery">{{ t("外科手術", "Surgery") }}</option>
+            <option value="Emergency Care">{{ t("急診", "Emergency Care") }}</option>
           </select>
         </div>
 
         <div class="form-row">
           <div class="form-group">
-            <label for="appointmentDate">Date *</label>
+            <label for="appointmentDate">{{ t("日期", "Date") }} *</label>
             <input type="date" id="appointmentDate" name="appointmentDate" required>
           </div>
           <div class="form-group">
-            <label for="preferredTime">Preferred Time</label>
+            <label for="preferredTime">{{ t("偏好時段", "Preferred Time") }}</label>
             <select id="preferredTime" name="preferredTime">
               <option value="09:00 AM">9:00 AM</option>
               <option value="10:00 AM">10:00 AM</option>
@@ -108,13 +115,13 @@
         </div>
 
         <div class="form-group">
-          <label for="notes">Notes</label>
-          <textarea id="notes" name="notes" rows="3" placeholder="Any specific concerns or symptoms?"></textarea>
+          <label for="notes">{{ t("備註", "Notes") }}</label>
+          <textarea id="notes" name="notes" rows="3" placeholder="{{ t('有什麼特別的症狀或需求嗎？', 'Any specific concerns or symptoms?') }}"></textarea>
         </div>
 
         <div class="form-actions">
-          <button type="button" class="btn-secondary" id="btn-back">&larr; Back</button>
-          <button type="submit" class="btn-primary btn-submit">Submit Appointment</button>
+          <button type="button" class="btn-secondary" id="btn-back">&larr; {{ t("上一步", "Back") }}</button>
+          <button type="submit" class="btn-primary btn-submit">{{ t("送出預約", "Submit Appointment") }}</button>
         </div>
       </div>
     </form>
@@ -124,23 +131,23 @@
       <div class="success-icon-wrapper">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
       </div>
-      <h3>Appointment Request Sent!</h3>
+      <h3>{{ t("預約申請已送出！", "Appointment Request Sent!") }}</h3>
       <div class="success-message">
-        {{ module.success_message | default("We have received your details and sent a confirmation to your email address.") }}
+        {{ t(module.success_message_zh, module.success_message | default("We have received your details and sent a confirmation to your email address.")) }}
       </div>
-      
+
       <!-- Summary Card -->
       <div class="summary-card">
         <div class="summary-item">
-          <span class="summary-label">Service</span>
+          <span class="summary-label">{{ t("服務項目", "Service") }}</span>
           <span class="summary-value" id="summary-service"></span>
         </div>
         <div class="summary-item">
-          <span class="summary-label">Date</span>
+          <span class="summary-label">{{ t("日期", "Date") }}</span>
           <span class="summary-value" id="summary-date"></span>
         </div>
         <div class="summary-item">
-          <span class="summary-label">Time</span>
+          <span class="summary-label">{{ t("時段", "Time") }}</span>
           <span class="summary-value" id="summary-time"></span>
         </div>
       </div>
@@ -149,8 +156,8 @@
 
   <!-- 底部 Debug Info -->
   <div class="module-debug-info">
-    <span class="status-dot"></span> 
-    HubSpot Form Module — formId: <span class="highlight">__HS_FORM_ID__</span> | portalId: __HS_PORTAL_ID__
+    <span class="status-dot"></span>
+    HubSpot Form Module — formId: <span class="highlight">{{ site.form_id() }}</span> | portalId: {{ site.portal_id() }}
   </div>
 
 </div>

@@ -1,0 +1,98 @@
+<!--
+  templateType: global_partial
+  label: "Yo Pets Clinic Global Header"
+  isAvailableForNewContent: false
+-->
+{# A5 全域 Header：改這一個檔案，所有使用 base.html 的頁面會同步更新。
+   版型重用 header.module 的設計（logo / 導覽列 / CTA），改為自足的靜態 HubL，
+   類名加 ypc- 前綴避免與 main.css 既有樣式衝突。
+   A7 雙語：中文（zh-tw）為主語言用根網址 /<slug>，英文變體走 /en/<slug>。
+   語言切換器連結必加 hs-skip-lang-url-rewrite，否則 HubSpot 會改寫網址導致切不過去。 #}
+
+{% set is_zh = html_lang == "zh-tw" %}
+{% macro t(zh, en) %}{% if html_lang == "zh-tw" and zh %}{{ zh }}{% else %}{{ en }}{% endif %}{% endmacro %}
+
+{# 所有導覽連結集中在 partials/site-config.html，改一處全站生效。
+   loc()：中文頁用原路徑、英文頁自動加 /en 前綴。 #}
+{% import "yo-pets-clinic-theme/partials/site-config.html" as site %}
+{% macro loc(path) %}{% if is_zh %}{{ path }}{% else %}{{ "/en" if path == "/" else "/en" ~ path }}{% endif %}{% endmacro %}
+
+{# zh_path：把當前網址正規化成「中文（主語言）路徑」，用來和 site_config 的設定值比對做 nav active。 #}
+{% set zh_path = request.path %}
+{% if request.path == "/en" %}
+  {% set zh_path = "/" %}
+{% elif request.path is string_startingwith "/en/" %}
+  {% set zh_path = request.path|replace("/en/", "/") %}
+{% endif %}
+
+<style>
+  .ypc-header { background-color: #ffffff; border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 100; }
+  .ypc-header__container { max-width: 1200px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .ypc-header__logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .ypc-header__logo-icon { width: 42px; height: 42px; border-radius: 10px; background-color: #00bfa5; display: flex; align-items: center; justify-content: center; font-size: 22px; }
+  .ypc-header__logo-title { font-size: 20px; font-weight: 600; color: #111827; line-height: 1.1; }
+  .ypc-header__logo-subtitle { font-size: 11px; font-weight: 500; color: #00bfa5; letter-spacing: 0.5px; }
+  .ypc-header__nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; flex-wrap: wrap; }
+  .ypc-header__nav a { display: block; padding: 8px 14px; border-radius: 8px; font-size: 15px; color: #475569; text-decoration: none; }
+  .ypc-header__nav a:hover { color: #111827; background-color: #f8fafc; }
+  .ypc-header__nav a.active { background-color: #f0fdfa; color: #00bfa5; }
+  .ypc-header__actions { display: flex; align-items: center; gap: 16px; }
+  .ypc-header__cta { background-color: #00bfa5; color: #ffffff !important; padding: 10px 20px; border-radius: 8px; font-size: 15px; font-weight: 600; text-decoration: none; transition: background-color 0.2s ease; white-space: nowrap; }
+  .ypc-header__cta:hover { background-color: #00a896; }
+  .ypc-header__lang { display: flex; align-items: center; gap: 2px; border: 1px solid #e2e8f0; border-radius: 8px; padding: 2px; }
+  .ypc-header__lang a { display: block; padding: 6px 10px; border-radius: 6px; font-size: 13px; color: #475569; text-decoration: none; white-space: nowrap; }
+  .ypc-header__lang a:hover { color: #111827; background-color: #f8fafc; }
+  .ypc-header__lang a.is-active { background-color: #00bfa5; color: #ffffff; }
+  @media (max-width: 767px) {
+    .ypc-header__container { flex-direction: column; align-items: flex-start; gap: 12px; }
+  }
+</style>
+
+<header class="ypc-header">
+  <div class="ypc-header__container">
+
+    {# Logo #}
+    <a href="{{ loc(site.nav_home_url()) }}" class="ypc-header__logo">
+      <span class="ypc-header__logo-icon">🐾</span>
+      <span>
+        <span class="ypc-header__logo-title">PawClinic</span><br>
+        <span class="ypc-header__logo-subtitle">{{ t("寵物專科診所", "PET VETERINARY CLINIC") }}</span>
+      </span>
+    </a>
+
+    {# 導覽列：對應 A5 的 5 個頁面，連結與 active 判斷依語言帶 /en 前綴 #}
+    <nav class="ypc-header__nav" aria-label="{{ t('主導覽', 'Main navigation') }}">
+      <ul>
+        <li><a href="{{ loc(site.nav_home_url()) }}" {% if zh_path == site.nav_home_url() %}class="active"{% endif %}>{{ t("首頁", "Home") }}</a></li>
+        <li><a href="{{ loc(site.nav_services_url()) }}" {% if zh_path == site.nav_services_url() %}class="active"{% endif %}>{{ t("服務項目", "Services") }}</a></li>
+        <li><a href="{{ loc(site.nav_doctors_url()) }}" {% if zh_path == site.nav_doctors_url() %}class="active"{% endif %}>{{ t("醫療團隊", "Our Doctors") }}</a></li>
+        <li><a href="{{ loc(site.nav_contact_url()) }}" {% if zh_path == site.nav_contact_url() %}class="active"{% endif %}>{{ t("聯絡我們", "Contact") }}</a></li>
+        <li><a href="{{ loc(site.nav_campaign_url()) }}" {% if zh_path == site.nav_campaign_url() %}class="active"{% endif %}>{{ t("活動專區", "Campaign") }}</a></li>
+      </ul>
+    </nav>
+
+    <div class="ypc-header__actions">
+
+      {# Language switcher：用 HubSpot 的 content.translated_content 取各語言變體的「真實網址」
+         （absolute_url），不再猜 /en 前綴，避免 slug 不符時 404。
+         目前頁面本身不在 translated_content 內，用 html_lang 另外標為 active。
+         hs-skip-lang-url-rewrite 防止 HubSpot 自動改寫網址（?hsLang）。 #}
+      {% set lang_label = {"zh-tw": "繁中", "en": "EN"} %}
+      <div class="ypc-header__lang" aria-label="{{ t('語言切換', 'Language switcher') }}">
+        {# 目前語言（active） #}
+        <a href="{{ request.path }}" class="hs-skip-lang-url-rewrite is-active">{{ lang_label[html_lang] or html_lang|upper }}</a>
+        {# 其他已發布的語言變體，連到 HubSpot 提供的實際網址 #}
+        {% for variant in content.translated_content.values() %}
+          {% if variant.published %}
+            <a href="{{ variant.absolute_url }}" class="hs-skip-lang-url-rewrite">{{ lang_label[variant.language] or variant.language|upper }}</a>
+          {% endif %}
+        {% endfor %}
+      </div>
+
+      {# CTA #}
+      <a href="{{ loc(site.booking_url()) }}" class="ypc-header__cta">{{ t("立即預約", "Book Appointment Today") }}</a>
+
+    </div>
+
+  </div>
+</header>

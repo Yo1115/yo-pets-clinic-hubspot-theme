@@ -1,0 +1,45 @@
+<!--
+  templateType: page
+  label: "Base Template"
+  isAvailableForNewContent: false
+-->
+{# A5 母模板：定義全站共用骨架（head / global header / main / global footer）。
+   子模板用 {% extends "./base.html" %} 繼承，只覆寫 block body。
+   isAvailableForNewContent: false → 建頁時選不到此模板，只能選子模板。 #}
+<!doctype html>
+<html lang="{{ html_lang }}" {{ html_lang_dir }}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  {% if page_meta.html_title %}<title>{{ page_meta.html_title }}</title>{% endif %}
+  <meta name="description" content="{{ page_meta.meta_description }}">
+  {% if brand_settings.favicon.src %}<link rel="shortcut icon" href="{{ brand_settings.favicon.src }}">{% endif %}
+  {% block meta %}{% endblock meta %}
+  {{ require_css(get_asset_url("../css/main.css")) }}
+  {{ require_css(get_asset_url("../css/theme-overrides.css")) }}
+  {{ standard_header_includes }}
+  {% block extra_css %}{% endblock extra_css %}
+</head>
+<body>
+  <div class="body-wrapper {{ builtin_body_classes }}">
+
+    {# GLOBAL HEADER：路徑從主題根目錄算起 #}
+    {% global_partial path="yo-pets-clinic-theme/partials/global-header.html" %}
+
+    {# MAIN CONTENT：子模板覆寫 block body #}
+    <main id="main-content" class="body-container-wrapper">
+      {% block body %}
+        {% dnd_area "main_content" label="Main Content" %}
+        {% end_dnd_area %}
+      {% endblock body %}
+    </main>
+
+    {# GLOBAL FOOTER #}
+    {% global_partial path="yo-pets-clinic-theme/partials/global-footer.html" %}
+
+  </div>
+  {{ require_js(get_asset_url("../js/main.js")) }}
+  {{ standard_footer_includes }}
+  {% block extra_js %}{% endblock extra_js %}
+</body>
+</html>

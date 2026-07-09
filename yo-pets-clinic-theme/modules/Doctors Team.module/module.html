@@ -1,0 +1,40 @@
+{# A7 雙語：t() 依 html_lang 選中/英欄位值，中文欄空白時回退英文 #}
+{% macro t(zh, en) %}{% if html_lang == "zh-tw" and zh %}{{ zh }}{% else %}{{ en }}{% endif %}{% endmacro %}
+
+{# Style Fields 接線：columns 綁 class、顏色綁 inline style #}
+<section class="doctors-team">
+  {% if module.section_title_zh or module.section_title %}
+    <h2 class="doctors-team__title" style="color: {{ module.accent_color.color }};">
+      {{ t(module.section_title_zh, module.section_title) }}
+    </h2>
+  {% endif %}
+  {% if module.section_subtitle_zh or module.section_subtitle %}
+    <p class="doctors-team__subtitle">{{ t(module.section_subtitle_zh, module.section_subtitle) }}</p>
+  {% endif %}
+
+  <div class="doctors-team__grid doctors-team__grid--cols-{{ module.columns }}">
+    {% for doc in module.doctors %}
+      <article class="doctor-card" style="background-color: {{ module.card_bg_color.color }};">
+        <div class="doctor-card__photo-box">
+          {% if doc.photo.src %}
+            <img class="doctor-card__photo" src="{{ doc.photo.src }}"
+                 alt="{{ doc.photo.alt or t(doc.full_name_zh, doc.full_name) }}" loading="lazy">
+          {% else %}
+            <div class="doctor-card__photo doctor-card__photo--placeholder"></div>
+          {% endif %}
+        </div>
+        <div class="doctor-card__body">
+          <h3 class="doctor-card__name">{{ t(doc.full_name_zh, doc.full_name) }}</h3>
+          {% if doc.title_zh or doc.title %}
+            <p class="doctor-card__role" style="color: {{ module.accent_color.color }};">
+              {{ t(doc.title_zh, doc.title) }}
+            </p>
+          {% endif %}
+          {% if doc.bio_zh or doc.bio %}
+            <p class="doctor-card__bio">{{ t(doc.bio_zh, doc.bio) }}</p>
+          {% endif %}
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>

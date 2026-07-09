@@ -1,0 +1,153 @@
+[ {
+  "name" : "section_title_zh",
+  "label" : "Section Title（中文）",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "default" : "飼主真實好評"
+}, {
+  "name" : "section_title",
+  "label" : "Section Title (English)",
+  "required" : false,
+  "locked" : false,
+  "allow_new_line" : false,
+  "type" : "text",
+  "default" : "What Pet Parents Say"
+}, {
+  "name" : "columns",
+  "label" : "Columns per row",
+  "required" : false,
+  "locked" : false,
+  "display" : "select",
+  "choices" : [ [ "1", "1 column" ], [ "2", "2 columns" ], [ "3", "3 columns" ] ],
+  "type" : "choice",
+  "default" : "3",
+  "tab" : "STYLE"
+}, {
+  "name" : "star_color",
+  "label" : "Star Color",
+  "required" : false,
+  "locked" : false,
+  "type" : "color",
+  "default" : {
+    "color" : "#f5a623",
+    "opacity" : 100
+  },
+  "tab" : "STYLE"
+}, {
+  "name" : "testimonials",
+  "label" : "Testimonials",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : null,
+    "max" : null,
+    "sorting_label_field" : null,
+    "default" : null
+  },
+  "children" : [ {
+    "name" : "avatar",
+    "label" : "Avatar",
+    "required" : false,
+    "locked" : false,
+    "responsive" : true,
+    "resizable" : true,
+    "show_loading" : false,
+    "type" : "image",
+    "default" : {
+      "size_type" : "auto",
+      "src" : "",
+      "alt" : null,
+      "loading" : "lazy"
+    }
+  }, {
+    "name" : "author_zh",
+    "label" : "Author（中文）",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text"
+  }, {
+    "name" : "author",
+    "label" : "Author (English)",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text"
+  }, {
+    "name" : "role_zh",
+    "label" : "Role / Pet（中文）",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text"
+  }, {
+    "name" : "role",
+    "label" : "Role / Pet (English)",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : false,
+    "type" : "text"
+  }, {
+    "name" : "quote_zh",
+    "label" : "Quote（中文）",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : true,
+    "type" : "text"
+  }, {
+    "name" : "quote",
+    "label" : "Quote (English)",
+    "required" : false,
+    "locked" : false,
+    "allow_new_line" : true,
+    "type" : "text"
+  }, {
+    "name" : "rating",
+    "label" : "Rating (1-5)",
+    "required" : false,
+    "locked" : false,
+    "display" : "slider",
+    "min" : 1,
+    "max" : 5,
+    "step" : 1,
+    "type" : "number",
+    "default" : 5
+  }, {
+    "name" : "visit_date",
+    "label" : "Visit Date",
+    "required" : false,
+    "locked" : false,
+    "type" : "datetime",
+    "default" : null
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "type" : "group",
+  "default" : [ {
+    "author_zh" : "林小姐",
+    "author" : "Ms. Lin",
+    "role_zh" : "柴犬 Money 的主人",
+    "role" : "Owner of Money (Shiba Inu)",
+    "quote_zh" : "醫師非常有耐心，術後追蹤也很細心，讓我很放心。",
+    "quote" : "The vet was patient and the post-op follow-up was thorough. Highly reassuring.",
+    "rating" : 5
+  }, {
+    "author_zh" : "陳先生",
+    "author" : "Mr. Chen",
+    "role_zh" : "橘貓 Toro 的主人",
+    "role" : "Owner of Toro (cat)",
+    "quote_zh" : "半夜急診也有人接，救了我的貓一命，非常感謝。",
+    "quote" : "They answered our midnight emergency and saved our cat. Forever grateful.",
+    "rating" : 5
+  }, {
+    "author_zh" : "黃太太",
+    "author" : "Mrs. Huang",
+    "role_zh" : "貴賓犬 QQ 的主人",
+    "role" : "Owner of QQ (Poodle)",
+    "quote_zh" : "環境乾淨，收費透明，會持續回診。",
+    "quote" : "Clean facility and transparent pricing. We'll keep coming back.",
+    "rating" : 4
+  } ]
+} ]

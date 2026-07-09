@@ -1,3 +1,6 @@
+{# A7 雙語：t() 依 html_lang 選中/英欄位值，中文欄空白時回退英文 #}
+{% macro t(zh, en) %}{% if html_lang == "zh-tw" and zh %}{{ zh }}{% else %}{{ en }}{% endif %}{% endmacro %}
+
 {# 載入 Swiper.js #}
 {{ require_css("https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css") }}
 {{ require_js("https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js", "footer") }}
@@ -38,6 +41,15 @@
   {% elif module.style.text_alignment == 'right' %}
   #hero-{{ name }} .slide-content { margin-left: auto; }
   {% endif %}
+
+  /* A6：套用 theme-level settings（品牌色 / 輔助色 / 按鈕圓角） */
+  #hero-{{ name }} .slide-btn {
+    background-color: {{ theme.primary_color.color }};
+    border-radius: {{ theme.button_border_radius }}px;
+  }
+  #hero-{{ name }} .slide-btn:hover {
+    background-color: {{ theme.secondary_color.color }};
+  }
 </style>
 {% end_require_css %}
 
@@ -64,19 +76,19 @@
         <div class="slide-content-container">
           <div class="slide-content">
             
-            {% if item.slide_badge %}
-              <div class="slide-badge">{{ item.slide_badge }}</div>
+            {% if item.slide_badge_zh or item.slide_badge %}
+              <div class="slide-badge">{{ t(item.slide_badge_zh, item.slide_badge) }}</div>
             {% endif %}
-            
-            {% if item.slide_headline %}
-              <div class="slide-headline">{{ item.slide_headline }}</div>
+
+            {% if item.slide_headline_zh or item.slide_headline %}
+              <div class="slide-headline">{{ t(item.slide_headline_zh, item.slide_headline) }}</div>
             {% endif %}
-            
-            {% if item.slide_subtext %}
-              <div class="slide-subtext">{{ item.slide_subtext }}</div>
+
+            {% if item.slide_subtext_zh or item.slide_subtext %}
+              <div class="slide-subtext">{{ t(item.slide_subtext_zh, item.slide_subtext) }}</div>
             {% endif %}
-            
-            {% if item.slide_cta_text %}
+
+            {% if item.slide_cta_text_zh or item.slide_cta_text %}
               {% set href = item.slide_cta_url.url.href|default(item.slide_cta_url.href)|default("#") %}
               {% if item.slide_cta_url.url.type is equalto "EMAIL_ADDRESS" %}
                 {% set href = "mailto:" + item.slide_cta_url.url.href %}
@@ -89,7 +101,7 @@
               <a href="{{ href }}" class="slide-btn"
                  {% if item.slide_cta_url.open_in_new_tab %}target="_blank"{% endif %}
                  {% if rel %}rel="{{ rel|join(' ') }}"{% endif %}>
-                {{ item.slide_cta_text }}
+                {{ t(item.slide_cta_text_zh, item.slide_cta_text) }}
               </a>
             {% endif %}
           </div>
